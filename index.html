@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aritra Dash</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== রং: দিনের মোড ===== */
+    :root {
+      color-scheme: light;
+      --bg: #e3f5df;      /* background */
+      --card: #f6fcf3;    /* box-এর রং */
+      --ink: #143522;     /* লেখার রং */
+      --soft: #476552;    /* হালকা লেখা */
+      --accent: #1f7a43;  /* highlight */
+      --leaf: #8fd08a;    /* border */
+    }
+
+    /* ===== রং: রাতের মোড ===== */
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0f241a;
+      --card: #173325;
+      --ink: #e6f6e2;
+      --soft: #a5c4ab;
+      --accent: #9be08f;
+      --leaf: #4f9a63;
+    }
+
+    /* ===== সাধারণ ===== */
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-padding-top: 5rem;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 1.075rem/1.65 "Atkinson Hyperlegible", system-ui, sans-serif;
+    }
+
+    .wrap {
+      max-width: 62rem;
+      margin: auto;
+      padding: 0 1.25rem 3rem;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    h1, h2, h3 {
+      font-family: "Bricolage Grotesque", system-ui, sans-serif;
+      font-weight: 800;
+      line-height: 1.05;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 11vw, 5.5rem);
+      letter-spacing: -0.03em;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 1.35rem;
+    }
+
+    small {
+      color: var(--soft);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* ===== উপরের menu ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1rem;
+      padding: calc(0.75rem + env(safe-area-inset-top, 0px)) 0 0.75rem;
+      background: var(--bg);
+    }
+
+    .name {
+      flex: 1;
+      margin: 0;
+      font-weight: 800;
+    }
+
+    nav {
+      order: 3;
+      display: flex;
+      gap: 0.4rem;
+      width: 100%;
+      padding: 3px;
+      overflow-x: auto;
+    }
+
+    nav a {
+      padding: 0.3rem 0.9rem;
+      border-radius: 2rem;
+      background: var(--card);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    nav a[aria-current] {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    button {
+      padding: 0.4rem 1rem;
+      border: 1px solid var(--leaf);
+      border-radius: 2rem;
+      background: var(--card);
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    /* ===== পেজ ও কার্ড ===== */
+    section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+      gap: 1rem;
+    }
+
+    section[hidden] {
+      display: none;
+    }
+
+    section > h1,
+    section > h2,
+    section > p,
+    .hero {
+      grid-column: 1 / -1;
+      margin-block: 0;
+    }
+
+    section > h1 {
+      margin-block: 1.5rem 0.5rem;
+    }
+
+    article {
+      padding: 1.4rem;
+      border-radius: 1.5rem 0.4rem;
+      background: var(--card);
+    }
+
+    article p {
+      margin: 0.6rem 0 0;
+    }
+
+    summary {
+      margin-top: 0.6rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* ===== ছবি ও নাম ===== */
+    .hero {
+      padding-top: 1.5rem;
+      text-align: center;
+    }
+
+    .hero img {
+      width: min(16rem, 70vw);
+      aspect-ratio: 1;
+      border: 6px solid var(--card);
+      border-radius: 50%;
+      outline: 3px solid var(--leaf);
+    }
+
+    .hero h1 {
+      margin: 1rem 0 0.25rem;
+      font-size: clamp(2.4rem, 10vw, 4rem);
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--soft);
+    }
+
+    /* ===== নিচের message box ===== */
+    form {
+      margin-top: 3rem;
+      padding: 1.5rem;
+      border-radius: 2rem;
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    form button {
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    input {
+      width: 11rem;
+      max-width: 100%;
+      border: 0;
+      border-bottom: 2px dashed var(--leaf);
+      background: none;
+      color: inherit;
+      font: inherit;
+    }
+
+    input::placeholder {
+      color: inherit;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <!-- ========== MENU ========== -->
+    <header>
+      <p class="name">Aritra Dash</p>
+      <button id="lamp" type="button"></button>
+      <nav aria-label="Pages">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#work">Work</a>
+        <a href="#awards">Awards</a>
+        <a href="#vlogs">Travel vlogs</a>
+        <a href="#writings">Writings</a>
+        <a href="#people">Friends and family</a>
+      </nav>
+    </header>
+
+    <main>
+
+      <!-- ========== ABOUT ========== -->
+      <section id="about">
+        <div class="hero">
+          <img src="photo.jpg" alt="Aritra Dash in front of a colourful wooden boat">
+          <h1>Aritra Dash</h1>
+          <p>Studying electrical and electronics engineering at BUET</p>
+        </div>
+
+        <p>
+          Hi, I’m Aritra. I’m interested in electrical and electronics engineering
+          and exciting ideas in AI, and I love working with AI agents.
+        </p>
+        <p>
+          I also love mathematics, and I’m closely involved with the mathematical
+          olympiad community in Bangladesh.
+        </p>
+      </section>
+
+      <!-- ========== EXPERIENCE ========== -->
+      <section id="experience" hidden>
+        <h1>Where I’ve been.</h1>
+
+        <article>
+          <h3>[Role], [organisation]</h3>
+          <small>[years]</small>
+          <p>What you did and what came of it.</p>
+        </article>
+
+        <article>
+          <h3>BSc in electrical and electronics engineering, BUET</h3>
+          <small>[years]</small>
+          <p>Current student.</p>
+        </article>
+
+        <article>
+          <h3>[Volunteering or teaching]</h3>
+          <small>[years]</small>
+          <p>Who you helped and how.</p>
+        </article>
+      </section>
+
+      <!-- ========== WORK ========== -->
+      <section id="work" hidden>
+        <h1>Things I’ve made.</h1>
+
+        <h2>Projects</h2>
+        <article>
+          <h3>[Project name]</h3>
+          <small>[tools used]</small>
+          <p>The problem, and what you built.</p>
+        </article>
+
+        <article>
+          <h3>[Side quest]</h3>
+          <small>Just for fun</small>
+          <p>Why you made it.</p>
+        </article>
+
+        <h2>Publications</h2>
+        <article>
+          <h3>[Paper or article title]</h3>
+          <small>[authors], [venue], [year]</small>
+          <p>One plain sentence on what it found.</p>
+        </article>
+      </section>
+
+      <!-- ========== AWARDS ========== -->
+      <section id="awards" hidden>
+        <h1>Small trophies.</h1>
+
+        <article>
+          <h3>[Award or competition]</h3>
+          <small>[year]</small>
+          <p>Your result.</p>
+        </article>
+
+        <article>
+          <h3>[Award or competition]</h3>
+          <small>[year]</small>
+          <p>Your result.</p>
+        </article>
+      </section>
+
+      <!-- ========== TRAVEL VLOGS ========== -->
+      <section id="vlogs" hidden>
+        <h1>Travel vlogs</h1>
+
+        <article>
+          <h3>My first vlog</h3>
+          <small>[place], [date]</small>
+          <p>Tell the story of the trip here, and add your video link.</p>
+        </article>
+
+        <article>
+          <h3>The next trip</h3>
+          <small>[place], [date]</small>
+          <p>Tell the story of the trip here, and add your video link.</p>
+        </article>
+      </section>
+
+      <!-- ========== WRITINGS ========== -->
+      <section id="writings" hidden>
+        <h1>Written after dark.</h1>
+
+        <article>
+          <h3>A morning worth remembering</h3>
+          <small>[date]</small>
+          <details>
+            <summary>Read it</summary>
+            <p>Paste your writing here.</p>
+          </details>
+        </article>
+
+        <article>
+          <h3>Letter to my younger self</h3>
+          <small>[date]</small>
+          <details>
+            <summary>Read it</summary>
+            <p>Paste your writing here.</p>
+          </details>
+        </article>
+
+        <article>
+          <h3>Notes from a long walk</h3>
+          <small>[date]</small>
+          <details>
+            <summary>Read it</summary>
+            <p>Paste your writing here.</p>
+          </details>
+        </article>
+      </section>
+
+      <!-- ========== FRIENDS AND FAMILY ========== -->
+      <section id="people" hidden>
+        <h1>The ones at my table.</h1>
+
+        <h2>Family</h2>
+        <article>
+          <h3>[Name]</h3>
+          <small>My [relation]</small>
+          <p>A favourite memory.</p>
+        </article>
+
+        <h2>Friends</h2>
+        <article>
+          <h3>[Name]</h3>
+          <small>Since [year]</small>
+          <p>How you met, and why you stayed close.</p>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- ========== MESSAGE BOX ========== -->
+    <form id="letter">
+      <h2>The other chair is free.</h2>
+      <p>
+        Hi, I’m <input id="who" aria-label="Your name" placeholder="your name">,
+        and I’d like to talk about <input id="what" aria-label="Topic" placeholder="a topic">.
+      </p>
+      <button>Send by email</button>
+    </form>
+
+  </div>
+
+  <script>
+    // এখানে তোমার email দাও
+    const MY_EMAIL = 'you@example.com';
+
+    // ===== দিন / রাত =====
+    const root = document.documentElement;
+    const lamp = document.getElementById('lamp');
+
+    function setTheme(theme) {
+      root.dataset.theme = theme;
+      lamp.textContent = theme === 'dark' ? 'Day' : 'Night';
+    }
+
+    let saved;
+    try {
+      saved = localStorage.getItem('theme');
+    } catch (error) {}
+
+    const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
+    setTheme(saved || (prefersDark ? 'dark' : 'light'));
+
+    lamp.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      setTheme(next);
+      try {
+        localStorage.setItem('theme', next);
+      } catch (error) {}
+    });
+
+    // ===== পেজ বদলানো =====
+    const sections = [...document.querySelectorAll('section')];
+
+    function showPage() {
+      const hash = location.hash.slice(1);
+      const current = sections.some((s) => s.id === hash) ? hash : 'about';
+
+      sections.forEach((s) => {
+        s.hidden = s.id !== current;
+      });
+
+      document.querySelectorAll('nav a').forEach((link) => {
+        if (link.hash === '#' + current) {
+          link.setAttribute('aria-current', 'page');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+
+      scrollTo(0, 0);
+    }
+
+    addEventListener('hashchange', showPage);
+    showPage();
+
+    // ===== email পাঠানো =====
+    document.getElementById('letter').addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const name = document.getElementById('who').value;
+      const topic = document.getElementById('what').value;
+      const subject = encodeURIComponent('Hello from ' + name);
+      const body = encodeURIComponent('I’d like to talk about ' + topic);
+
+      location.href = `mailto:${MY_EMAIL}?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+
+</html>
