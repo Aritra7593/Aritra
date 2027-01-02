@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LLGS Equation Solver — Aritra Dash</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== থিম কালার: দিনের মোড ===== */
+    :root {
+      color-scheme: light;
+      --bg: #e3f5df;
+      --card: #f6fcf3;
+      --ink: #143522;
+      --soft: #476552;
+      --accent: #1f7a43;
+      --leaf: #8fd08a;
+    }
+
+    /* ===== থিম কালার: রাতের মোড ===== */
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0f241a;
+      --card: #173325;
+      --ink: #e6f6e2;
+      --soft: #a5c4ab;
+      --accent: #9be08f;
+      --leaf: #4f9a63;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 1.075rem/1.65 "Atkinson Hyperlegible", system-ui, sans-serif;
+    }
+
+    .wrap {
+      max-width: 58rem;
+      margin: auto;
+      padding: 0 1.25rem 4rem;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Bricolage Grotesque", system-ui, sans-serif;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 2.9rem);
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      margin-top: 2.5rem;
+      margin-bottom: 0.8rem;
+      color: var(--accent);
+      border-bottom: 2px dashed var(--leaf);
+      padding-bottom: 0.4rem;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      margin: 0 0 0.4rem 0;
+    }
+
+    p {
+      margin: 0.8rem 0;
+    }
+
+    small {
+      color: var(--soft);
+    }
+
+    /* ===== হেডার ও নেভিগেশন ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: calc(0.75rem + env(safe-area-inset-top, 0px)) 0 0.75rem;
+      background: var(--bg);
+    }
+
+    .back-btn {
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 1rem;
+      border-radius: 2rem;
+      background: var(--card);
+      border: 1px solid var(--leaf);
+    }
+
+    button#lamp {
+      padding: 0.4rem 1rem;
+      border: 1px solid var(--leaf);
+      border-radius: 2rem;
+      background: var(--card);
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    /* ===== মেটাডাটা ও ব্যাজ ===== */
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 1rem;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      margin: 1rem 0 2rem;
+      padding: 1rem;
+      background: var(--card);
+      border-radius: 1rem;
+      border: 1px solid var(--leaf);
+      font-size: 0.95rem;
+    }
+
+    .project-meta span {
+      color: var(--soft);
+    }
+
+    .project-meta strong {
+      color: var(--ink);
+    }
+
+    /* ===== গ্রিড ও কার্ড ===== */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+      gap: 1rem;
+      margin: 1.2rem 0;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+      gap: 1rem;
+      margin: 1.2rem 0;
+    }
+
+    .card {
+      padding: 1.3rem;
+      border-radius: 1.2rem 0.4rem;
+      background: var(--card);
+      border: 1px solid transparent;
+    }
+
+    .card:hover {
+      border-color: var(--leaf);
+    }
+
+    /* ইমেজ প্লেসহোল্ডার */
+    .img-box {
+      width: 100%;
+      min-height: 220px;
+      background: var(--card);
+      border: 2px dashed var(--leaf);
+      border-radius: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 1.2rem 0;
+      overflow: hidden;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .img-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 0.8rem;
+    }
+
+    /* ফলাফল মেজারমেন্ট হাইলাইট বক্স */
+    .metric-box {
+      border-left: 4px solid var(--accent);
+      background: var(--card);
+      padding: 1rem 1.25rem;
+      border-radius: 0.4rem 1rem 1rem 0.4rem;
+      margin: 0.8rem 0;
+    }
+
+    .metric-box strong {
+      color: var(--accent);
+    }
+
+    ul {
+      padding-left: 1.3rem;
+      margin: 0.5rem 0;
+    }
+
+    li {
+      margin-bottom: 0.4rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 4rem;
+      color: var(--soft);
+      font-size: 0.95rem;
+      border-top: 1px solid var(--leaf);
+      padding-top: 2rem;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <!-- হেডার -->
+    <header>
+      <a href="index.html#work" class="back-btn">← Back to Portfolio</a>
+      <button id="lamp" type="button"></button>
+    </header>
+
+    <main>
+
+      <!-- প্রজেক্ট শিরোনাম ও মেটা -->
+      <section style="margin-top: 1.5rem;">
+        <span class="badge">EEE 212 • Numerical Technique Laboratory</span>
+        <h1>Interactive LLGS Equation Solver for Spin Dynamics</h1>
+        <p style="font-size: 1.15rem; color: var(--soft);">
+          A high-performance MATLAB App Designer tool simulating non-linear magnetization switching and Spin-Transfer Torque (STT) dynamics in ferromagnetic thin films.
+        </p>
+
+        <div class="project-meta">
+          <div><span>Term:</span> <strong>L-2/T-1 (Sec B-2)</strong></div>
+          <div><span>Institution:</span> <strong>BUET</strong></div>
+          <div><span>Date:</span> <strong>March 2026</strong></div>
+          <div><span>Group:</span> <strong>Group-2</strong></div>
+          <div><span>Platform:</span> <strong>MATLAB App Designer (ODE45)</strong></div>
+        </div>
+      </section>
+
+      <!-- ১. SUMMARY (সারাংশ) -->
+      <section>
+        <h2>1. Summary</h2>
+        <div class="card">
+          <p>
+            The <strong>Landau-Lifshitz-Gilbert-Slonczewski (LLGS)</strong> equation is a fundamental non-linear differential equation in modern spintronics, modeling how a ferromagnet's magnetization vector ($\vec{M}$) precesses, damps, and reverses under applied magnetic fields and spin-polarized currents. Because manual closed-form analytical solutions are mathematically intractable, numerical methods are strictly necessary.
+          </p>
+          <p>
+            In this project, we built an interactive desktop application using <strong>MATLAB App Designer</strong> based on the macrospin approximation. The solver implements an adaptive Runge-Kutta 4th/5th order algorithm (<code>ode45</code>) to simulate real-time magnetization vector trajectories, calculate precise switching delay times ($\tau_{sw}$ in nanoseconds), and project both transient 2D Cartesian component curves and interactive 3D unit-sphere precession trajectories.
+          </p>
+        </div>
+
+        <!-- অ্যাপ GUI স্ক্রিনশট বসানোর বক্স -->
+        <div class="img-box">
+          <!-- ছবি থাকলে নিচের কমেন্ট তুলে দিয়ে src দিন -->
+          <!-- <img src="llgs-gui.png" alt="LLGS Solver MATLAB GUI"> -->
+          <p><strong>[ Insert MATLAB GUI & 3D Sphere Plot Screenshot Here ]</strong></p>
+          <small>Interactive parameter controls with synchronized 2D transient curves and 3D unit sphere precession trajectory</small>
+        </div>
+      </section>
+
+      <!-- ২. OBJECTIVES (উদ্দেশ্য) -->
+      <section>
+        <h2>2. Objectives</h2>
+        <div class="grid-2">
+          
+          <div class="card">
+            <h3>Numerical Implementation</h3>
+            <ul>
+              <li>Convert the implicit LLGS equation into an explicit vector form compatible with standard numerical ODE integrators.</li>
+              <li>Employ adaptive Runge-Kutta (<code>ode45</code>) integration while dynamically enforcing unit-norm conservation ($|\vec{m}| = 1$) to avoid numerical magnitude drift.</li>
+              <li>Prevent zero-torque mathematical singularities during initial collinear states ($\pm\hat{z}$) via calibrated seed perturbations.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Spintronic Exploration</h3>
+            <ul>
+              <li>Provide pre-configured magnetic material models (Permalloy, Iron, Cobalt, Nickel) with standard saturation magnetizations ($M_s$).</li>
+              <li>Enable live sweeps of damping constant ($\alpha$), anisotropy field ($H_k$), and input spin current ($I_s$).</li>
+              <li>Accurately detect and log the critical switching time ($\tau_{sw}$) when the magnetization flips across the equatorial plane ($m_z = 0$).</li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ৩. RESULTS & PARAMETRIC STUDIES (ফলাফল) -->
+      <section>
+        <h2>3. Results & Parametric Studies</h2>
+        <p>
+          Systematic numerical simulations revealed how individual material and electrical parameters dictate magnetization switching speeds:
+        </p>
+
+        <div class="grid-2">
+          
+          <div class="card">
+            <h3>Spin Current ($I_s$) vs. Switching Speed</h3>
+            <p>Increasing the spin-polarized injection current significantly reduces the switching latency:</p>
+            <div class="metric-box">
+              $I_s = 0.50\text{ mA} \implies \boldsymbol{\tau_{sw} = 19.10\text{ ns}}$<br>
+              $I_s = 0.60\text{ mA} \implies \boldsymbol{\tau_{sw} = 15.70\text{ ns}}$
+            </div>
+            <p><small>Higher spin torque accelerates trajectory descent across the hard magnetic axis.</small></p>
+          </div>
+
+          <div class="card">
+            <h3>Gilbert Damping ($\alpha$) Dynamics</h3>
+            <p>Controls the rate of energy dissipation toward the final equilibrium axis:</p>
+            <div class="metric-box">
+              <strong>Lower $\alpha$ ($\sim 0.01$):</strong> Prolonged, dense precession spirals around the z-axis.<br>
+              <strong>Higher $\alpha$ ($\sim 0.02$):</strong> Faster damping with fewer oscillations, stabilizing rapidly.
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Anisotropy Field ($H_k$) Scaling</h3>
+            <p>Dictates the internal energy barrier separating stable states:</p>
+            <div class="metric-box">
+              $H_k = 1000\text{ Oe} \implies \boldsymbol{\tau_{sw} = 19.10\text{ ns}}$<br>
+              $H_k = 900\text{ Oe} \implies \boldsymbol{\tau_{sw} = 17.10\text{ ns}}$
+            </div>
+            <p><small>A reduced anisotropy barrier allows the spin torque to overcome the barrier faster.</small></p>
+          </div>
+
+          <div class="card">
+            <h3>Material Comparison ($M_s$)</h3>
+            <p>The GUI enables one-click switching across standard ferromagnetic media:</p>
+            <ul>
+              <li><strong>Permalloy ($M_s = 800\text{ emu/cc}$):</strong> Standard for low-power MRAM research.</li>
+              <li><strong>Cobalt & Iron ($M_s = 1400 - 1700$):</strong> High stability, requiring larger switching currents.</li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ৪. টিম ও ভূমিকা (সংক্ষেপে) -->
+      <section>
+        <h2>Group-2 Team Members</h2>
+        <div class="grid-4">
+          <div class="card">
+            <h3>Aritra Dash</h3>
+            <small>2306119</small>
+            <p>GUI architecture, fine-tuning ODE parameters, and slide preparation.</p>
+          </div>
+          <div class="card">
+            <h3>Ratul Roy</h3>
+            <small>2306112</small>
+            <p>Project architecture, team management, and core code blueprint.</p>
+          </div>
+          <div class="card">
+            <h3>Maisha Sajida</h3>
+            <small>2306113</small>
+            <p>Code testing, debugging, and project report preparation.</p>
+          </div>
+          <div class="card">
+            <h3>Risha Islam</h3>
+            <small>2306100</small>
+            <p>Physical theory, parameter formulation, and literature review.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ফুটার -->
+    <footer>
+      <p>© 2026 Aritra Dash • Department of EEE, BUET</p>
+    </footer>
+
+  </div>
+
+  <!-- ডার্ক/লাইট মোড স্ক্রিপ্ট -->
+  <script>
+    const root = document.documentElement;
+    const lamp = document.getElementById('lamp');
+
+    function setTheme(theme) {
+      root.dataset.theme = theme;
+      lamp.textContent = theme === 'dark' ? 'Day' : 'Night';
+    }
+
+    let saved;
+    try {
+      saved = localStorage.getItem('theme');
+    } catch (error) {}
+
+    const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
+    setTheme(saved || (prefersDark ? 'dark' : 'light'));
+
+    lamp.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      setTheme(next);
+      try {
+        localStorage.setItem('theme', next);
+      } catch (error) {}
+    });
+  </script>
+</body>
+
+</html>

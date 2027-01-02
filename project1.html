@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wye-Delta Starter Circuit — Aritra Dash</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== থিম কালার: দিনের মোড ===== */
+    :root {
+      color-scheme: light;
+      --bg: #e3f5df;
+      --card: #f6fcf3;
+      --ink: #143522;
+      --soft: #476552;
+      --accent: #1f7a43;
+      --leaf: #8fd08a;
+    }
+
+    /* ===== থিম কালার: রাতের মোড ===== */
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0f241a;
+      --card: #173325;
+      --ink: #e6f6e2;
+      --soft: #a5c4ab;
+      --accent: #9be08f;
+      --leaf: #4f9a63;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 1.075rem/1.65 "Atkinson Hyperlegible", system-ui, sans-serif;
+    }
+
+    .wrap {
+      max-width: 58rem;
+      margin: auto;
+      padding: 0 1.25rem 4rem;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Bricolage Grotesque", system-ui, sans-serif;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 2.9rem);
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      margin-top: 2.5rem;
+      margin-bottom: 0.8rem;
+      color: var(--accent);
+      border-bottom: 2px dashed var(--leaf);
+      padding-bottom: 0.4rem;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      margin: 0 0 0.4rem 0;
+    }
+
+    p {
+      margin: 0.8rem 0;
+    }
+
+    small {
+      color: var(--soft);
+    }
+
+    /* ===== হেডার ও নেভিগেশন ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: calc(0.75rem + env(safe-area-inset-top, 0px)) 0 0.75rem;
+      background: var(--bg);
+    }
+
+    .back-btn {
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 1rem;
+      border-radius: 2rem;
+      background: var(--card);
+      border: 1px solid var(--leaf);
+    }
+
+    button#lamp {
+      padding: 0.4rem 1rem;
+      border: 1px solid var(--leaf);
+      border-radius: 2rem;
+      background: var(--card);
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    /* ===== মেটাডাটা ও ব্যাজ ===== */
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 1rem;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      margin: 1rem 0 2rem;
+      padding: 1rem;
+      background: var(--card);
+      border-radius: 1rem;
+      border: 1px solid var(--leaf);
+      font-size: 0.95rem;
+    }
+
+    .project-meta span {
+      color: var(--soft);
+    }
+
+    .project-meta strong {
+      color: var(--ink);
+    }
+
+    /* ===== গ্রিড ও কার্ড ===== */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+      gap: 1rem;
+      margin: 1.2rem 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+      gap: 1rem;
+      margin: 1.2rem 0;
+    }
+
+    .card {
+      padding: 1.3rem;
+      border-radius: 1.2rem 0.4rem;
+      background: var(--card);
+      border: 1px solid transparent;
+    }
+
+    .card:hover {
+      border-color: var(--leaf);
+    }
+
+    /* ইমেজ বক্স */
+    .img-box {
+      width: 100%;
+      border-radius: 1.2rem 0.4rem;
+      overflow: hidden;
+      margin: 1.5rem 0;
+      border: 2px solid var(--leaf);
+      background: var(--card);
+    }
+
+    .img-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 480px;
+      object-fit: cover;
+    }
+
+    .img-caption {
+      padding: 0.75rem 1rem;
+      font-size: 0.9rem;
+      color: var(--soft);
+      text-align: center;
+      background: var(--card);
+    }
+
+    /* হাইলাইট বক্স */
+    .metric-box {
+      border-left: 4px solid var(--accent);
+      background: var(--card);
+      padding: 1rem 1.25rem;
+      border-radius: 0.4rem 1rem 1rem 0.4rem;
+      margin: 0.8rem 0;
+    }
+
+    .metric-box strong {
+      color: var(--accent);
+    }
+
+    ul {
+      padding-left: 1.3rem;
+      margin: 0.5rem 0;
+    }
+
+    li {
+      margin-bottom: 0.4rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 4rem;
+      color: var(--soft);
+      font-size: 0.95rem;
+      border-top: 1px solid var(--leaf);
+      padding-top: 2rem;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <!-- হেডার -->
+    <header>
+      <a href="index.html#work" class="back-btn">← Back to Portfolio</a>
+      <button id="lamp" type="button"></button>
+    </header>
+
+    <main>
+
+      <!-- টাইটেল ও মেটা সেকশন -->
+      <section style="margin-top: 1.5rem;">
+        <span class="badge">Level 2 / Term 2 • Power & Machines Laboratory</span>
+        <h1>Automatic Wye-Delta (Star-Delta) Starter Panel</h1>
+        <p style="font-size: 1.15rem; color: var(--soft);">
+          Hardware panel assembly, relay interlocking logic, and timer-automated switching for reduced inrush current starting of 3-phase induction motors.
+        </p>
+
+        <div class="project-meta">
+          <div><span>Institution:</span> <strong>BUET EEE</strong></div>
+          <div><span>Term:</span> <strong>Level-2 / Term-2</strong></div>
+          <div><span>Application:</span> <strong>3-Phase Induction Motor Control</strong></div>
+          <div><span>Key Hardware:</span> <strong>Contactors, Timer Relay, Thermal Overload</strong></div>
+        </div>
+      </section>
+
+      <!-- প্যানেল হার্ডওয়্যারের ছবি -->
+      <div class="img-box">
+        <img src="wye-delta.jpg" alt="Wye Delta Starter Circuit Panel Setup">
+        <div class="img-caption">
+          Fabricated hardware testbed featuring 3-pole MCB, 3 magnetic contactors, timer relay, and thermal overload protection.
+        </div>
+      </div>
+
+      <!-- ১. SUMMARY (সারাংশ) -->
+      <section>
+        <h2>1. Summary</h2>
+        <div class="card">
+          <p>
+            Starting medium-to-large 3-phase squirrel cage induction motors via Direct-On-Line (DOL) can draw catastrophic starting inrush currents (typically 5 to 8 times the rated full-load current), resulting in severe line voltage dips and mechanical stress.
+          </p>
+          <p>
+            In this Level 2 / Term 2 power laboratory project, we engineered and physically assembled a complete industrial-grade <strong>Wye-Delta (Star-Delta) starter panel</strong>. The circuit temporarily links stator windings in a <strong>Wye configuration</strong> during ignition to drop phase voltage to $1/\sqrt{3}$ ($\approx 58\%$) of line voltage, slashing inrush currents and initial torque by one-third. Once the motor hits approximately $80\%$ of its rated operating speed, an analog timer automatically transitions the connections to full-voltage <strong>Delta run mode</strong>.
+          </p>
+        </div>
+      </section>
+
+      <!-- ২. OBJECTIVES (উদ্দেশ্য) -->
+      <section>
+        <h2>2. Objectives</h2>
+        <div class="grid-2">
+          
+          <div class="card">
+            <h3>Power & Machine Protection</h3>
+            <ul>
+              <li>Mitigate heavy line inrush current draw ($I_{start}$) during initial startup transients.</li>
+              <li>Prevent supply grid voltage sag and protect nearby sensitive laboratory loads.</li>
+              <li>Incorporate integrated Thermal Overload Relay (TOR) protection to guard against prolonged stall and thermal damage.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Control Logic & Hardware Reliability</h3>
+            <ul>
+              <li>Design fail-safe <strong>electrical push-button interlocking</strong> to guarantee the Wye and Delta contactors can never engage simultaneously.</li>
+              <li>Implement precise timing transition control to optimize rotor acceleration without secondary current spikes.</li>
+              <li>Execute neat panel fabrication with standardized terminal barrier strips, wire routing, and ferrules.</li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ৩. HARDWARE BREAKDOWN & OPERATION (কার্যপদ্ধতি) -->
+      <section>
+        <h2>3. Hardware Breakdown & Working Principle</h2>
+        <div class="grid-3">
+          
+          <div class="card">
+            <h3>1. Main & Wye Stage</h3>
+            <p>
+              Pressing the START push-button energizes the <strong>Main Contactor</strong> and <strong>Wye Contactor</strong> together. The motor starts softly under reduced phase voltage ($V_L / \sqrt{3}$), significantly reducing starting stress.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>2. Timer Transition</h3>
+            <p>
+              An adjustable electronic/pneumatic <strong>timer relay</strong> counts down while the rotor accelerates. Upon timeout, it instantly de-energizes the Wye coil and inserts a brief millisecond dead-time to extinguish contact arcing.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>3. Delta Run Stage</h3>
+            <p>
+              The <strong>Delta Contactor</strong> pulls in, applying full nominal line voltage ($V_L$) across each winding. The motor runs continuously in Delta mode delivering full rated torque and efficiency.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="card" style="border-left: 4px solid var(--accent); margin-top: 1rem;">
+          <h3>Critical Safety: Electrical Cross-Interlocking</h3>
+          <p>
+            If the Wye and Delta contactors ever closed at the same instant, a catastrophic line-to-line phase short-circuit would occur. To permanently eliminate this risk, the normally-closed (NC) auxiliary contacts of each contactor were wired in series with the opposing coil's activation path.
+          </p>
+        </div>
+      </section>
+
+      <!-- ৪. RESULTS & PERFORMANCE (ফলাফল) -->
+      <section>
+        <h2>4. Experimental Results & Performance</h2>
+        <div class="grid-2">
+          
+          <div class="card">
+            <h3>Current & Torque Reduction</h3>
+            <p>Bench measurements validated classic symmetrical component theory:</p>
+            <div class="metric-box">
+              <strong>Starting Line Current:</strong> Reduced to $\approx 33.3\%$ ($1/3$) of direct DOL value.<br>
+              <strong>Starting Torque:</strong> Scaled down proportionally to $1/3$ of full starting torque ($T \propto V^2$).
+            </div>
+            <p><small>Delivered smooth acceleration without popping supply breakers.</small></p>
+          </div>
+
+          <div class="card">
+            <h3>Switching Dynamics & Stability</h3>
+            <ul>
+              <li><strong>Timer Tuning:</strong> Optimal transition window verified at 4–6 seconds based on shaft inertia and no-load acceleration.</li>
+              <li><strong>Interlock Integrity:</strong> Successfully verified that pressing manual overrides could not force a short-circuit fault while active.</li>
+              <li><strong>Thermal Trip:</strong> Tested simulation of single-phasing and over-current trip functionality.</li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ফুটার -->
+    <footer>
+      <p>© 2026 Aritra Dash • Department of EEE, BUET</p>
+    </footer>
+
+  </div>
+
+  <!-- ডার্ক/লাইট মোড স্ক্রিপ্ট -->
+  <script>
+    const root = document.documentElement;
+    const lamp = document.getElementById('lamp');
+
+    function setTheme(theme) {
+      root.dataset.theme = theme;
+      lamp.textContent = theme === 'dark' ? 'Day' : 'Night';
+    }
+
+    let saved;
+    try {
+      saved = localStorage.getItem('theme');
+    } catch (error) {}
+
+    const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
+    setTheme(saved || (prefersDark ? 'dark' : 'light'));
+
+    lamp.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      setTheme(next);
+      try {
+        localStorage.setItem('theme', next);
+      } catch (error) {}
+    });
+  </script>
+</body>
+
+</html>
