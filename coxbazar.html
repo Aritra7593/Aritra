@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="bn">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>সমুদ্রকন্যার কোল ঘেঁষে — Aritra Dash</title>
+  
+  <!-- ফন্ট: ইংরেজি ও বাংলা -->
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== থিম কালার ===== */
+    :root {
+      color-scheme: light;
+      --bg: #e3f5df;
+      --card: #f6fcf3;
+      --ink: #143522;
+      --soft: #476552;
+      --accent: #1f7a43;
+      --leaf: #8fd08a;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0f241a;
+      --card: #173325;
+      --ink: #e6f6e2;
+      --soft: #a5c4ab;
+      --accent: #9be08f;
+      --leaf: #4f9a63;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 1.125rem/1.8 'Hind Siliguri', "Atkinson Hyperlegible", system-ui, sans-serif;
+    }
+
+    .wrap {
+      max-width: 48rem; /* পড়ার সুবিধার জন্য রিডিং উইডথ */
+      margin: auto;
+      padding: 0 1.25rem 4rem;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Hind Siliguri', "Bricolage Grotesque", sans-serif;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 6vw, 3.2rem);
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-size: 1.7rem;
+      margin-top: 2.2rem;
+      color: var(--accent);
+    }
+
+    /* ===== হেডার / মেনু ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      background: var(--bg);
+    }
+
+    .back-btn {
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 1rem;
+      border-radius: 2rem;
+      background: var(--card);
+      border: 1px solid var(--leaf);
+    }
+
+    button#lamp {
+      padding: 0.4rem 1rem;
+      border: 1px solid var(--leaf);
+      border-radius: 2rem;
+      background: var(--card);
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    /* ===== কন্টেন্ট স্টাইলিং ===== */
+    .article-header {
+      padding: 2.5rem 0 1.5rem;
+      border-bottom: 1px solid var(--leaf);
+      margin-bottom: 2rem;
+    }
+
+    .article-meta {
+      color: var(--soft);
+      font-size: 0.95rem;
+    }
+
+    .tour-image {
+      width: 100%;
+      height: auto;
+      border-radius: 1.5rem 0.4rem;
+      margin: 1.5rem 0;
+      display: block;
+      border: 2px solid var(--leaf);
+    }
+
+    p {
+      margin: 1.2rem 0;
+      color: var(--ink);
+    }
+
+    /* ===== খরচের হিসাব ও সতর্কতার বক্স ===== */
+    .highlight-card {
+      background: var(--card);
+      border-left: 5px solid var(--accent);
+      padding: 1.2rem 1.5rem;
+      border-radius: 0.5rem 1rem 1rem 0.5rem;
+      margin: 2rem 0;
+    }
+
+    .highlight-card h3 {
+      margin-top: 0;
+      margin-bottom: 0.5rem;
+      color: var(--accent);
+    }
+
+    .highlight-card ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+
+    .highlight-card li {
+      margin-bottom: 0.4rem;
+    }
+
+    /* সতর্কতা বক্স */
+    .warning-box {
+      background: var(--card);
+      border: 1px dashed var(--accent);
+      padding: 1.2rem 1.5rem;
+      border-radius: 1.2rem 0.4rem;
+      margin: 2rem 0;
+    }
+
+    .warning-box h3 {
+      margin-top: 0;
+      color: var(--accent);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 4rem;
+      color: var(--soft);
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <!-- হেডার -->
+    <header>
+      <a href="index.html" class="back-btn">← মূল পেজে ফিরুন</a>
+      <button id="lamp" type="button">Day/Night</button>
+    </header>
+
+    <main>
+      <!-- শিরোনাম অংশ -->
+      <div class="article-header">
+        <h1>সমুদ্রকন্যার কোল ঘেঁষে</h1>
+        <div class="article-meta">
+          <span>ভ্রমণকাহিনি • কক্সবাজার ট্যুর</span>
+        </div>
+      </div>
+
+      <!-- আপনি চাইলে এখানে ট্যুরের কভার ছবি বসাতে পারেন -->
+      <!-- <img src="coxsbazar-cover.jpg" alt="কক্সবাজার সমুদ্র সৈকত" class="tour-image"> -->
+
+      <p>
+        ইঞ্জিনিয়ারিং লাইফের এক হেকটিক সেমিস্টার শেষে মনটা কেবলই উড়ু উড়ু করছিল। কিন্তু উড়বেটা কোথায়? ঢাকা শহরের জ্যাম-ধুলা-শব্দের রোষানল কিংবা নবশিল্পায়নের ছোঁয়ায় ক্রমেই জনবহুল হয়ে ওঠা বগুড়ার পথে-প্রান্তরে তো প্রশান্তির চেয়ে বিরক্তিই বেশি। তবে উড়ন্ত-দুরন্ত কিছু বন্ধু থাকতে চিন্তা কীসের!
+      </p>
+
+      <p>
+        সবাই মিলে তাই চলেই পড়লাম কক্সবাজারের পথে—অপরূপ সৌন্দর্যে ঘেরা বাংলা মায়ের সমুদ্রকন্যার কোলে। গেলাম, দেখলাম, মুগ্ধ হলাম। আর ফিরে আসার আগেই প্রতিজ্ঞা করলাম, আবারও ফিরব কক্সবাজারের বুকে। আর এবারের গল্পে আমাদের সঙ্গী হবে তোমরাও!
+      </p>
+
+      <h2>যাত্রা শুরু: ট্রেন এবং আমাদের ভোগান্তি</h2>
+      <p>
+        ঢাকা থেকে কক্সবাজার যাওয়ার ক্ষেত্রে পকেটবান্ধব ও তুলনামূলক সহজ উপায়গুলোর মধ্যে ট্রেন অন্যতম। আমাদের পছন্দ ছিল ঢাকা থেকে রাত ১১টায় ছেড়ে যাওয়া কক্সবাজার এক্সপ্রেস।
+      </p>
+
+      <p>
+        কিন্তু ভাগ্য (নাকি দুষ্টু বাঙালির টিকিট কেটে ফেলার দক্ষতা!) আমাদের সহায় হলো না। কক্সবাজার এক্সপ্রেসের টিকিট না পেয়ে শেষমেশ চট্টগ্রাম পর্যন্ত তুর্ণা এক্সপ্রেসের টিকিট কাটতে হলো। ট্রেন ছাড়ার সময় রাত ১১টা ২০ মিনিট।
+      </p>
+
+      <p>
+        যথাসময়ে চার বন্ধু মিলে চড়ে বসলাম ঝকঝকে ট্রেনে। কিন্তু ট্রেনে ওঠার পরই আরেক বিপত্তি! আমাদের কামরায় ছিল একদল সাধারণ বোধবুদ্ধিহীন, অথচ রসের হাঁড়ি মানুষজন। রাত ৩টা পর্যন্ত ট্রেনটাকেই তারা নিজেদের ব্যক্তিগত সুরাপানের আসর বানিয়ে রাখল। চলল রঙ্গলীলা আর সংগীতসন্ধ্যা। সোজা বাংলায়, ক্যাচাল আর স্পিকারে উচ্চস্বরে গান বাজিয়ে কামরার বাকি সবার ঘুমের বারোটা বাজিয়ে দিল!
+      </p>
+
+      <p>
+        ভেবেছিলাম, সারারাত নিশ্চিন্তে ঘুমিয়ে পরদিন সকাল থেকে পুরোদমে ঘোরাঘুরি শুরু করব। কিন্তু তাদের কল্যাণে সেই ঘুমের পরিকল্পনা সেখানেই ইতি টানল।
+      </p>
+
+      <p>
+        পরদিন ভোরবেলা পৌঁছে গেলাম চট্টগ্রাম রেলস্টেশনে। কিন্তু এবার আমাদের দুর্ভাগ্য (নাকি নিজেদের বোকামি?)—চট্টগ্রাম থেকে কক্সবাজার যাওয়ার ট্রেনের টিকিট আগে থেকে কেটে রাখিনি।
+      </p>
+
+      <p>
+        অগত্যা, সৈকত এক্সপ্রেসের স্ট্যান্ডিং টিকিট কেটে উঠে পড়লাম ট্রেনে। এরপর টানা তিন ঘণ্টা দাঁড়িয়ে দাঁড়িয়ে যাত্রা! ক্লান্তিতে যখন অবস্থা প্রায় কাহিল, তখন শেষমেশ রামু স্টেশনে নেমে হাঁফ ছেড়ে বাঁচলাম আমরা চারজন।
+      </p>
+
+      <!-- যাতায়াত খরচের বক্স -->
+      <div class="highlight-card">
+        <h3>💰 যাতায়াত খরচ (প্রতিজন)</h3>
+        <ul>
+          <li><strong>ঢাকা থেকে চট্টগ্রাম :</strong> ভ্যাটসহ অনলাইনে ৪৭০ টাকা</li>
+          <li><strong>চট্টগ্রাম থেকে কক্সবাজার :</strong> স্ট্যান্ডিং টিকিটে ২০০ টাকা</li>
+        </ul>
+      </div>
+
+      <!-- সতর্কবার্তা বক্স -->
+      <div class="warning-box">
+        <h3>⚠️ বিশেষ সতর্কতা</h3>
+        <p style="margin: 0;">
+          ঢাকা থেকে কক্সবাজারগামী ট্রেনের টিকিট ছাড়ার দিন সকাল ৮টায় টিকিট কাটার জন্য প্রস্তুত থাকতে হবে। আমাদের অভিজ্ঞতা বলছে, মাত্র দুই মিনিট দেরি করলেও টিকিট পাওয়া রীতিমতো ভাগ্যের ব্যাপার হয়ে দাঁড়ায়! তাই শেষ মুহূর্তের ভরসায় না থেকে টিকিট ছাড়ার সময়টা মাথায় রাখবে। নইলে আমাদের মতো চট্টগ্রাম পর্যন্ত গিয়ে দাঁড়িয়ে দাঁড়িয়ে বাকি পথ পাড়ি দিতে হতে পারে!
+        </p>
+      </div>
+
+    </main>
+
+    <footer>
+      <p>© Aritra Dash • স্মৃতিরা জমা থাকুক পাতায় পাতায়</p>
+    </footer>
+
+  </div>
+
+  <script>
+    // ===== দিন / রাত মোড নিয়ন্ত্রণ (আগের ফাইলের সাথে সিঙ্ক করা) =====
+    const root = document.documentElement;
+    const lamp = document.getElementById('lamp');
+
+    function setTheme(theme) {
+      root.dataset.theme = theme;
+      lamp.textContent = theme === 'dark' ? 'Day' : 'Night';
+    }
+
+    let saved;
+    try {
+      saved = localStorage.getItem('theme');
+    } catch (error) {}
+
+    const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
+    setTheme(saved || (prefersDark ? 'dark' : 'light'));
+
+    lamp.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      setTheme(next);
+      try {
+        localStorage.setItem('theme', next);
+      } catch (error) {}
+    });
+  </script>
+</body>
+
+</html>
