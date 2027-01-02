@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VCO Based Multiwaveform Generator — Aritra Dash</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== থিম কালার: দিনের মোড ===== */
+    :root {
+      color-scheme: light;
+      --bg: #e3f5df;
+      --card: #f6fcf3;
+      --ink: #143522;
+      --soft: #476552;
+      --accent: #1f7a43;
+      --leaf: #8fd08a;
+    }
+
+    /* ===== থিম কালার: রাতের মোড ===== */
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0f241a;
+      --card: #173325;
+      --ink: #e6f6e2;
+      --soft: #a5c4ab;
+      --accent: #9be08f;
+      --leaf: #4f9a63;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 1.075rem/1.65 "Atkinson Hyperlegible", system-ui, sans-serif;
+    }
+
+    .wrap {
+      max-width: 58rem;
+      margin: auto;
+      padding: 0 1.25rem 4rem;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Bricolage Grotesque", system-ui, sans-serif;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 1.65rem;
+      margin-top: 2.5rem;
+      margin-bottom: 0.8rem;
+      color: var(--accent);
+      border-bottom: 2px dashed var(--leaf);
+      padding-bottom: 0.4rem;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      margin: 0 0 0.4rem 0;
+    }
+
+    p {
+      margin: 0.8rem 0;
+    }
+
+    small {
+      color: var(--soft);
+    }
+
+    /* ===== হেডার ও নেভিগেশন ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: calc(0.75rem + env(safe-area-inset-top, 0px)) 0 0.75rem;
+      background: var(--bg);
+    }
+
+    .back-btn {
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 1rem;
+      border-radius: 2rem;
+      background: var(--card);
+      border: 1px solid var(--leaf);
+    }
+
+    button#lamp {
+      padding: 0.4rem 1rem;
+      border: 1px solid var(--leaf);
+      border-radius: 2rem;
+      background: var(--card);
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    /* ===== ব্যাজ ও মেটাডাটা ===== */
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 1rem;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      margin: 1rem 0 2rem;
+      padding: 1rem;
+      background: var(--card);
+      border-radius: 1rem;
+      border: 1px solid var(--leaf);
+      font-size: 0.95rem;
+    }
+
+    .project-meta span {
+      color: var(--soft);
+    }
+
+    .project-meta strong {
+      color: var(--ink);
+    }
+
+    /* ===== কার্ড ও গ্রিড লেআউট ===== */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+      gap: 1rem;
+      margin: 1.2rem 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+      gap: 1rem;
+      margin: 1.2rem 0;
+    }
+
+    .card {
+      padding: 1.3rem;
+      border-radius: 1.2rem 0.4rem;
+      background: var(--card);
+      border: 1px solid transparent;
+    }
+
+    .card:hover {
+      border-color: var(--leaf);
+    }
+
+    /* আর্কিটেকচার ফ্লোচার্ট বক্স */
+    .flowchart {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      margin: 1.5rem 0;
+    }
+
+    .flow-node {
+      background: var(--card);
+      border: 1px solid var(--leaf);
+      padding: 0.6rem 1rem;
+      border-radius: 0.75rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    .flow-arrow {
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    /* ইমেজ প্লেসহোল্ডার */
+    .img-box {
+      width: 100%;
+      min-height: 220px;
+      background: var(--card);
+      border: 2px dashed var(--leaf);
+      border-radius: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 1rem 0;
+      overflow: hidden;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .img-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 0.8rem;
+    }
+
+    /* রোস্টার / টিম কার্ড */
+    .team-badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 0.5rem;
+      background: var(--accent);
+      color: var(--bg);
+      font-weight: bold;
+      margin-bottom: 0.4rem;
+    }
+
+    ul, ol {
+      padding-left: 1.4rem;
+      margin: 0.5rem 0;
+    }
+
+    li {
+      margin-bottom: 0.4rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 4rem;
+      color: var(--soft);
+      font-size: 0.95rem;
+      border-top: 1px solid var(--leaf);
+      padding-top: 2rem;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <!-- হেডার -->
+    <header>
+      <a href="index.html#work" class="back-btn">← Back to Portfolio</a>
+      <button id="lamp" type="button"></button>
+    </header>
+
+    <main>
+
+      <!-- টাইটেল ও মেটা সেকশন -->
+      <section style="margin-top: 1.5rem;">
+        <span class="badge">EEE 208 • Electronic Circuits II Laboratory</span>
+        <h1>Voltage-Controlled Oscillator (VCO) Based Multiwaveform Generator</h1>
+        <p style="font-size: 1.15rem; color: var(--soft);">
+          Design, simulation, and parametric evaluation of a 1 kHz – 100 kHz continuous multi-signal synthesizer with active wave-shaping and duty cycle tuning.
+        </p>
+
+        <div class="project-meta">
+          <div><span>Term:</span> <strong>L-2/T-2 (Sec B-2)</strong></div>
+          <div><span>Institution:</span> <strong>BUET</strong></div>
+          <div><span>Session:</span> <strong>September 2026</strong></div>
+          <div><span>Group:</span> <strong>Group-8</strong></div>
+          <div><span>Tool Used:</span> <strong>Cadence OrCAD PSpice</strong></div>
+        </div>
+      </section>
+
+      <!-- ABSTRACT -->
+      <section>
+        <h2>Abstract</h2>
+        <div class="card">
+          <p>
+            This project presents the comprehensive design and PSpice simulation of a 1 kHz–100 kHz Voltage-Controlled Oscillator (VCO) based multi-waveform generator. A linear voltage-to-current (V-to-I) converter translates an external DC control voltage ($V_{ctrl}$) to precisely drive an op-amp integrator and Schmitt trigger core, producing standard square and triangular oscillations.
+          </p>
+          <p>
+            To eliminate transition distortions and achieve a symmetric 50% duty cycle, a balanced BJT differential pair is implemented prior to comparator slicing. Consecutive high-linearity op-amp integration stages followed by passive wave-shaping extract low-distortion sinusoidal waveforms. Simulation results verify stable, linear voltage-to-frequency tuning, comprehensive DC-offset adjustment, and negligible Total Harmonic Distortion (THD) confirmed via FFT spectral analysis.
+          </p>
+        </div>
+      </section>
+
+      <!-- SYSTEM ARCHITECTURE -->
+      <section>
+        <h2>Circuit Architecture & Flow</h2>
+        <p>Instead of deploying three separate oscillators, a single unified core drives all target waveforms sequentially:</p>
+
+        <!-- ফ্লোচার্ট ব্লক -->
+        <div class="flowchart">
+          <div class="flow-node">±15V Power Supply</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node">Linear V-to-I Converter</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node">Integrator & Schmitt Core</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node">BJT Differential Pair</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node">Sine Shaping & Duty Control</div>
+          <span class="flow-arrow">→</span>
+          <div class="flow-node" style="border-color: var(--accent); color: var(--accent);">Multi-Waveform Outputs</div>
+        </div>
+
+        <!-- স্কিম্যাটিক ডায়াগ্রামের ছবি বসানোর স্থান -->
+        <div class="img-box">
+          <!-- ছবি থাকলে নিচের কমেন্ট তুলে দিয়ে src দিন -->
+          <!-- <img src="vco-schematic.png" alt="Overall Circuit Schematic"> -->
+          <p><strong>[ Insert Overall Circuit Schematic Here ]</strong></p>
+          <small>PSpice schematic detailing TL082 op-amps, BJT differential stage, and integration networks</small>
+        </div>
+      </section>
+
+      <!-- FUNCTIONAL BLOCKS -->
+      <section>
+        <h2>Functional Block Breakdown</h2>
+        <div class="grid-2">
+          
+          <div class="card">
+            <h3>1. Linear V-to-I Converter</h3>
+            <p>
+              The voltage drop across precision resistor $R_6$ is directly established by $V_{ctrl}$. This feeds an exact, stable charging/discharging current ($I$) into the timing capacitor, giving smooth linear control over the oscillation frequency.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>2. Schmitt Trigger & Integrator Core</h3>
+            <p>
+              Op-amp (U1A) continuously integrates current from the non-inverting Schmitt trigger (U2A). U2A switches aggressively between positive and negative rail saturation ($\approx \pm 14\text{V}$), establishing natural triangular ramps.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>3. BJT Differential Pair Stage</h3>
+            <p>
+              The signal modulates the base of transistor $Q_2$, driving collector currents of $Q_2$ and $Q_4$ inversely. The balanced differential swing across $R_{17}$ and $R_{18}$ is amplified by op-amp U8A to generate an ultra-clean square wave.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>4. Sine Shaping & Waveform Synthesis</h3>
+            <p>
+              By passing the sharp square wave through an initial integrator, a clean triangular ramp is produced. Passing this through a secondary integration and filtering stage yields a sinusoidal wave with negligible harmonic spikes.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PARAMETRIC STUDIES -->
+      <section>
+        <h2>Simulation & Parametric Studies</h2>
+        <p>The circuit was thoroughly evaluated in PSpice across multiple operating domains:</p>
+
+        <div class="grid-2">
+          
+          <div class="card">
+            <h3>Linear Frequency Sweep</h3>
+            <p>Varying control voltage ($V_{ctrl}$) successfully demonstrated linear frequency shifts from low frequencies (~1.5 kHz) up through high frequencies (~5.0 kHz) and scalable up to 100 kHz via range-switch capacitors.</p>
+          </div>
+
+          <div class="card">
+            <h3>Sine Wave Purity (FFT)</h3>
+            <p>Fast Fourier Transform (FFT) analysis on the output sinusoidal waveform confirmed superior harmonic suppression and minimal Total Harmonic Distortion (THD).</p>
+          </div>
+
+          <div class="card">
+            <h3>Active DC Offset Control</h3>
+            <p>Incorporated independent summer networks enabling both positive (+1.0V) and negative (-1.0V) continuous DC bias shifting without waveform clipping.</p>
+          </div>
+
+          <div class="card">
+            <h3>Pulse Width & Duty Cycle Control</h3>
+            <p>The square wave comparator threshold can be tuned dynamically from low duty cycle (~20%) to standard 50% square, up to high duty cycle (~80%).</p>
+          </div>
+
+        </div>
+
+        <!-- ওয়েভফর্মের ছবি বসানোর স্থান -->
+        <div class="img-box">
+          <!-- <img src="waveforms-fft.png" alt="Simulated Waveforms and FFT"> -->
+          <p><strong>[ Insert Simulation Waveforms & FFT Analysis Plot Here ]</strong></p>
+          <small>Output plots showing synchronized Sine, Triangle, and Square wave generations</small>
+        </div>
+      </section>
+
+      <!-- CHALLENGES & SOLUTIONS -->
+      <section>
+        <h2>Engineering Challenges & Fixes</h2>
+        <div class="card">
+          <ul>
+            <li>
+              <strong>1 kHz to 100 kHz Wide Frequency Coverage:</strong> A single timing capacitor struggled to operate across both ends cleanly. <em>Solution:</em> Implemented dual switchable capacitors to divide the lower and upper frequency decades.
+            </li>
+            <li>
+              <strong>Distorted Square Wave at First Integrator:</strong> Excessive slew rate and switching lag introduced slope errors. <em>Solution:</em> Employed a matched BJT differential pair followed by a high-speed comparator slicing configuration.
+            </li>
+            <li>
+              <strong>DC Drift at Lower Frequencies:</strong> Accumulated offset saturated integrator op-amps. <em>Solution:</em> Designed an active high-pass filter and offset nulling loop.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- TEAM CONTRIBUTIONS -->
+      <section>
+        <h2>Team & Contributions (Group-8)</h2>
+        <div class="grid-2">
+          
+          <div class="card">
+            <span class="team-badge">The Architect</span>
+            <h3>Ratul Roy</h3>
+            <small>Roll: 2306112</small>
+            <ul>
+              <li>Designed overall circuit blueprint architecture</li>
+              <li>Engineered ±15V regulated power supply system</li>
+              <li>Co-prepared slide deck and presentation flow</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="team-badge">The Doctor</span>
+            <h3>Aritra Dash</h3>
+            <small>Roll: 2306112 / 2306119</small>
+            <ul>
+              <li>Diagnosed and eliminated square wave switching distortion</li>
+              <li>Structured and designed presentation slides</li>
+              <li>Conducted parametric sweeps, FFT analysis, and data logging</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="team-badge">The Error Finder</span>
+            <h3>Maisha Sajida</h3>
+            <small>Roll: 2306119</small>
+            <ul>
+              <li>Lead PSpice circuit debugging and testing</li>
+              <li>Engineered duty cycle / pulse-width modulation setup</li>
+              <li>Compiled final comprehensive project report</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="team-badge">The Fine Tuner</span>
+            <h3>Risha Islam</h3>
+            <small>Roll: 2306113</small>
+            <ul>
+              <li>Designed active DC offset circuit & High-Pass Filter</li>
+              <li>Calculated exact passive component ratings and theoretical values</li>
+              <li>Formulated mathematical and circuit theory foundations</li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- FUTURE WORK & CONCLUSION -->
+      <section>
+        <h2>Future Work & Conclusion</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Future Enhancements</h3>
+            <ul>
+              <li>Implementation of an Automatic Gain Control (AGC) loop for constant sine amplitude across the 100 kHz band.</li>
+              <li>Non-linear diode-shaping ladder for ultra-pure sinusoidal synthesis.</li>
+              <li>Printed Circuit Board (PCB) layout with optimized ground planes for noise immunity.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Key Takeaways</h3>
+            <p>
+              Successfully simulated a single-source multi-waveform synthesizer producing synchronized sine, triangle, and variable-duty square waves. The circuit proves highly viable for lab signal generation, CDR, radar clocking, and communication carrier synthesis.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- REFERENCES -->
+      <section>
+        <h2>References</h2>
+        <div class="card">
+          <ol style="font-size: 0.95rem; color: var(--soft);">
+            <li>Sedra, A. S., & Smith, K. C. (2015). <em>Microelectronic circuits</em> (7th ed.). Oxford University Press.</li>
+            <li>Franco, S. (2015). <em>Design with operational amplifiers and analog integrated circuits</em> (4th ed.). McGraw-Hill Education.</li>
+            <li>Boylestad, R. L., & Nashelsky, L. (2013). <em>Electronic devices and circuit theory</em> (11th ed.). Pearson.</li>
+            <li>Texas Instruments. (2015). <em>TL082 dual JFET-input operational amplifier</em> [Data sheet].</li>
+            <li>Texas Instruments. (2014). <em>LM6172 dual high-speed low-distortion operational amplifier</em> [Data sheet].</li>
+          </ol>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ফুটার -->
+    <footer>
+      <p>© 2026 Aritra Dash • Department of EEE, BUET</p>
+    </footer>
+
+  </div>
+
+  <!-- ডার্ক/লাইট মোড স্ক্রিপ্ট -->
+  <script>
+    const root = document.documentElement;
+    const lamp = document.getElementById('lamp');
+
+    function setTheme(theme) {
+      root.dataset.theme = theme;
+      lamp.textContent = theme === 'dark' ? 'Day' : 'Night';
+    }
+
+    let saved;
+    try {
+      saved = localStorage.getItem('theme');
+    } catch (error) {}
+
+    const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
+    setTheme(saved || (prefersDark ? 'dark' : 'light'));
+
+    lamp.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      setTheme(next);
+      try {
+        localStorage.setItem('theme', next);
+      } catch (error) {}
+    });
+  </script>
+</body>
+
+</html>
